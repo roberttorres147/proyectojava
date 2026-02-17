@@ -1,0 +1,99 @@
+<div th:fragment="contenido">
+
+    <div class="row justify-content-center mt-3">
+
+        <!-- FORMULARIO -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header text-center">
+                    <h4 th:text="${cliente.idCliente == null ? 'Nuevo Cliente' : 'Editar Cliente'}"></h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form th:action="@{/guardar}" th:object="${cliente}" method="post">
+
+                        <input type="hidden" th:field="*{idCliente}"/>
+
+                        <div class="mb-3">
+                            <label class="form-label">DNI</label>
+                            <input type="number" th:field="*{dniCliente}" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" th:field="*{nombreCliente}" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Edad</label>
+                            <input type="number" th:field="*{edadCliente}" class="form-control" required>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary"
+                                    th:text="${cliente.idCliente == null ? 'Guardar' : 'Actualizar'}">
+                            </button>
+                            
+                            <button type="button" th:if="${cliente.idCliente != null}" onclick="limpiar()" class="btn btn-outline-secondary btn-sm">
+                                Limpiar
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLA -->
+        <div class="col-12 mt-4">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>DNI</th>
+                        <th>Nombre</th>
+                        <th>Edad</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="cli : ${lista}">
+                        <td th:text="${cli.idCliente}"></td>
+                        <td th:text="${cli.dniCliente}"></td>
+                        <td th:text="${cli.nombreCliente}"></td>
+                        <td th:text="${cli.edadCliente}"></td>
+                        <td class="text-center">
+                            <a th:href="@{/editar/{id}(id=${cli.idCliente})}"
+                               class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <a th:href="@{/eliminar/{id}(id=${cli.idCliente})}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('¿Eliminar este cliente?')">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script> 
+function limpiar(){
+	const dni= document.getElementById("dniCliente") ;
+	dni.value = ""
+	const nombre= document.getElementById("nombreCliente") ;
+	nombre.value = ""
+	const edad = document.getElementById("edadCliente");
+	edad.value=""
+}
+
+
+</script>
+</div>
